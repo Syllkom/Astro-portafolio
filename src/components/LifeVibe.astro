@@ -1,0 +1,134 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<section class="max-w-7xl mx-auto px-6 pb-32" id="life">
+  <div class="max-w-3xl mx-auto animate-fade-in-up delay-[800ms]">
+    <div class="rounded-3xl bg-white/[0.03] border border-white/[0.05] p-6 md:p-8 flex flex-col md:flex-row items-center gap-8 backdrop-blur-[10px] relative shadow-[0_-20px_40px_-15px_rgba(255,255,255,0.08)] before:content-[''] before:absolute before:top-[-1px] before:left-[10%] before:right-[10%] before:h-[1px] before:bg-gradient-to-r before:from-transparent before:via-white/40 before:to-transparent before:z-[1]">
+      
+      <div class="absolute top-0 right-0 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] pointer-events-none -z-10"></div>
+
+      <!-- Header -->
+      <div class="text-center md:text-left md:w-1/3">
+        <h3 class="text-xl md:text-2xl font-bold text-white mb-2 tracking-tight">
+          Vida y Ambiente
+        </h3>
+        <p class="text-gray-400 text-sm leading-relaxed font-light">
+          Más allá del código, la creatividad y la estrategia alimentan mi día a día.
+        </p>
+      </div>
+
+      <!-- Content -->
+      <div class="flex-grow w-full md:w-auto border-t md:border-t-0 md:border-l border-white/5 pt-6 md:pt-0 md:pl-8">
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Gaming -->
+          <div 
+            class="group flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-transparent cursor-pointer relative overflow-hidden life-vibe-card"
+            data-delay="0.2"
+          >
+            
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <div 
+              class="size-10 rounded-lg bg-gradient-to-b from-gray-700 to-gray-900 border border-white/20 shadow-[0_4px_20px_-4px_rgba(255,255,255,0.1)] flex items-center justify-center text-white relative z-10 overflow-hidden icon-container"
+            >
+              <div class="absolute inset-0 bg-white/5 rounded-lg transition-all duration-300 group-hover:bg-white/10"></div>
+              <div class="icon-wrapper">
+                <Icon name="lucide:gamepad-2" size={20} class="group-hover:text-primary transition-colors duration-300 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,1)]" />
+              </div>
+            </div>
+            <div class="text-left relative z-10">
+              <span class="block text-sm font-semibold text-gray-200">Gaming</span>
+              <span class="block text-xs text-gray-500">Mobas y RPG</span>
+            </div>
+          </div>
+
+          <!-- Music -->
+          <div 
+            class="group flex items-center gap-4 p-3 rounded-xl bg-white/[0.02] border border-transparent cursor-pointer relative overflow-hidden life-vibe-card"
+            data-delay="0.4"
+          >
+            
+            <div class="absolute inset-0 bg-gradient-to-r from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <div 
+              class="size-10 rounded-lg bg-gradient-to-b from-gray-700 to-gray-900 border border-white/20 shadow-[0_4px_20px_-4px_rgba(255,255,255,0.1)] flex items-center justify-center text-white relative z-10 overflow-hidden icon-container"
+            >
+              <div class="absolute inset-0 bg-white/5 rounded-lg transition-all duration-300 group-hover:bg-white/10"></div>
+              <div class="icon-wrapper">
+                <Icon name="lucide:headphones" size={20} class="group-hover:text-secondary transition-colors duration-300 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)] group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,1)]" />
+              </div>
+            </div>
+            <div class="text-left relative z-10">
+              <span class="block text-sm font-semibold text-gray-200">Exectivid</span>
+              <span class="block text-xs text-gray-500">todo estará bien</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const cards = document.querySelectorAll('.life-vibe-card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const card = entry.target;
+                    const delay = parseFloat(card.dataset.delay) || 0;
+                    card.style.transition = `opacity 0.5s ${delay}s, transform 0.5s ${delay}s`;
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateX(0)';
+                    observer.unobserve(card);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateX(-20px)';
+            observer.observe(card);
+
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'scale(1.05)';
+                card.style.backgroundColor = 'rgba(255, 255, 255, 0.04)';
+                card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+                card.style.backgroundColor = 'rgba(255, 255, 255, 0.02)';
+                card.style.borderColor = 'transparent';
+            });
+
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.98)';
+            });
+
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1.05)';
+            });
+
+            const iconContainer = card.querySelector('.icon-container');
+            if (iconContainer) {
+                iconContainer.addEventListener('mouseenter', () => {
+                    iconContainer.style.transform = 'rotate(0deg) scale(1.1)';
+                    let rotation = 0;
+                    const rotationSequence = [0, -10, 10, -10, 0];
+                    let i = 0;
+                    const interval = setInterval(() => {
+                        rotation = rotationSequence[i];
+                        iconContainer.style.transform = `rotate(${rotation}deg) scale(1.1)`;
+                        i++;
+                        if (i >= rotationSequence.length) {
+                            clearInterval(interval);
+                        }
+                    }, 100);
+                });
+            }
+        });
+    });
+</script>

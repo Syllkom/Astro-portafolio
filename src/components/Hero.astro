@@ -1,0 +1,49 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<section class="relative min-h-[100vh] flex flex-col justify-center items-center px-6 overflow-hidden">
+  
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,transparent_100%)] pointer-events-none"></div>
+
+  
+  <div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center gap-6 mt-[-5vh]">
+    
+    <!-- Badge -->
+    <div class="animate-fade-in-up inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-gray-300"></span>
+      </span>
+      <span class="text-[10px] font-semibold tracking-[0.2em] text-gray-300 uppercase">Sistema Online</span>
+    </div>
+
+    <!-- Título -->
+    <div class="animate-fade-in-up delay-100">
+      <h1 class="text-[15vw] md:text-[9rem] lg:text-[12rem] font-black leading-[0.85] tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-gray-300 to-gray-700 select-none pb-4">
+        SYLLKOM
+      </h1>
+    </div>
+
+    <!-- Subtítulo -->
+    <h2 class="animate-fade-in-up delay-200 text-xs md:text-sm font-light tracking-[0.3em] text-gray-500 uppercase max-w-2xl mx-auto">
+      Desarrollo Fullstack <span class="mx-3 text-white/20">|</span> Arquitectura Web
+    </h2>
+  </div>
+
+  
+  <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-fade-in-up delay-500">
+    <span class="text-[8px] tracking-[0.4em] text-gray-600 uppercase">Explorar</span>
+    <div class="w-[1px] h-12 bg-white/10 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-1/2 bg-white/80 animate-[drop_1.5s_ease-in-out_infinite]"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes drop {
+    0% { transform: translateY(-100%); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(200%); opacity: 0; }
+  }
+</style>

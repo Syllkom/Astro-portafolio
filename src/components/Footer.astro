@@ -1,0 +1,136 @@
+---
+import { Icon } from "astro-icon/components";
+
+const footerLinks = {
+  navegacion: {
+    title: 'Navegación',
+    links: [
+      { label: 'Sobre Mí', href: '#about' },
+      { label: 'Tecnologías', href: '#skills' },
+      { label: 'Proyectos', href: '#projects' },
+      { label: 'Contacto', href: '#contact' }
+    ]
+  },
+  tecnologias: {
+    title: 'Tecnologías',
+    links: [
+      { label: 'React', href: '#skills' },
+      { label: 'Next.js', href: '#skills' },
+      { label: 'TypeScript', href: '#skills' },
+      { label: 'Tailwind CSS', href: '#skills' },
+      { label: 'Node.js', href: '#skills' }
+    ]
+  },
+  recursos: {
+    title: 'Recursos',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Syllkom' },
+      { label: 'Twitter', href: 'https://x.com/KomSyll55795' },
+      { label: 'Instagram', href: 'https://www.instagram.com/Syllkom' }
+    ]
+  },
+  legal: {
+    title: 'Legal',
+    links: [
+      { label: 'Privacidad', href: '#' },
+      { label: 'Términos', href: '#' }
+    ]
+  }
+};
+---
+
+<footer class="relative bg-black border-t border-white/5 overflow-hidden py-32 md:py-40">
+  <!-- Animated Aura Glow at bottom - Linear gradient azul espacial -->
+  <div 
+    class="absolute bottom-0 left-0 w-full h-[600px] pointer-events-none z-0"
+    style="background: linear-gradient(to bottom, #000000 0%, #000000 25%, #00051a 50%, #232A3A 68%, #5E6470 88%, #ffffff 110%); animation: aura-glow 8s ease-in-out infinite; opacity: 0.8;"
+  />
+  
+  <div class="relative max-w-7xl mx-auto px-6 w-full">
+    <!-- Large Silver Text Container - Positioned to extend below content -->
+    <div class="relative flex justify-center mb-[-6rem] md:mb-[-8rem] pointer-events-none z-0 overflow-hidden translate-y-[60%]">
+      <div class="max-w-[95vw] sm:max-w-[90vw] md:max-w-[85vw] lg:max-w-[80vw] flex justify-center">
+        <h2 class="silver-texture-text text-[6rem] xs:text-[7rem] sm:text-[10rem] md:text-[14rem] lg:text-[18rem] xl:text-[22rem] tracking-tight leading-none whitespace-nowrap" style="font-family: 'Nunito', sans-serif; font-weight: 900;">
+          Syllkom
+        </h2>
+      </div>
+    </div>
+    
+    <!-- Main Footer Content - Glass card with blur effect -->
+    <div class="footer-glass-blur py-16 px-8 md:px-12 rounded-3xl relative z-10 mt-40 md:mt-52 lg:mt-64">
+      <!-- Footer Links Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+        {Object.entries(footerLinks).map(([key, section]) => (
+          <div key={key}>
+            <h3 class="text-white text-sm mb-4" style="font-family: 'Nunito', sans-serif; font-weight: 700;">
+              {section.title}
+            </h3>
+            <ul class="space-y-3">
+              {section.links.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    class="text-gray-400 hover:text-white text-sm transition-colors duration-200"
+                    style="font-family: 'Nunito', sans-serif; font-weight: 300;"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bottom Section - Outside glass container, aligned with container edges -->
+    <div class="border-t border-white/5 py-8 mt-8 px-8 md:px-12">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <!-- Left: Address & Company Info -->
+        <div class="space-y-2">
+          <p class="text-gray-400 text-sm">
+            Perú, ENACO S.A
+          </p>
+          <p class="text-gray-400 text-sm">
+            syllkom@proton.me
+          </p>
+          <p class="text-gray-500 text-xs mt-3 flex items-center gap-2">
+            <span class="inline-block size-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 animate-pulse"></span>
+            Disponible para proyectos
+          </p>
+        </div>
+
+        <!-- Right: Social Icons -->
+        <div class="flex items-center gap-4">
+          <a
+            href="https://x.com/KomSyll55795"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="size-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300"
+            aria-label="Twitter"
+          >
+            <Icon name="fa-brands:twitter" size={18} />
+          </a>
+          <a
+            href="https://github.com/Syllkom"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="size-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300"
+            aria-label="GitHub"
+          >
+            <Icon name="fa-brands:github" size={18} />
+          </a>
+          <a
+            href="https://www.instagram.com/Syllkom"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="size-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 flex items-center justify-center text-gray-400 hover:text-white transition-all duration-300"
+            aria-label="Instagram"
+          >
+            <Icon name="fa-brands:instagram" size={18} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

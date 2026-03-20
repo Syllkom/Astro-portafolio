@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<nav class="fixed top-0 w-full z-50 transition-all duration-300">
+  <!-- Frosted glass effect with gradient fade -->
+  <div 
+    class="absolute inset-0 backdrop-blur-md pointer-events-none"
+    style="mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0) 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0) 100%);"
+  ></div>
+  
+  <div class="relative max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center gap-2">
+      <img src="/syllkom-icon.svg" alt="Syllkom Logo" class="size-8" />
+      <span class="text-lg tracking-tight text-white" style="font-family: 'Nunito', sans-serif; font-weight: 700;">Syllkom</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="hidden md:flex items-center gap-8">
+      <a class="text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200" href="#about" style="font-family: 'Nunito', sans-serif; font-weight: 700;">
+        Sobre Mí
+      </a>
+      <a class="text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200" href="#skills" style="font-family: 'Nunito', sans-serif; font-weight: 700;">
+        Tecnologías
+      </a>
+      <a class="text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200" href="#projects" style="font-family: 'Nunito', sans-serif; font-weight: 700;">
+        Proyectos
+      </a>
+      <a class="text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200" href="#contact" style="font-family: 'Nunito', sans-serif; font-weight: 700;">
+        Contacto
+      </a>
+    </div>
+
+    <!-- Right Side -->
+    <div class="flex items-center gap-6">
+      <a 
+        class="hidden md:flex text-gray-400 hover:text-white transition-colors" 
+        href="https://github.com/Syllkom" 
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="sr-only">GitHub</span>
+        <Icon name="fa-brands:github" size={20} />
+      </a>
+      <button class="group relative overflow-hidden bg-white/5 hover:bg-white/10 text-white text-xs font-semibold py-2 pl-5 pr-8 rounded-full border border-white/20 transition-all duration-300 backdrop-blur-sm hover:border-white/40 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:scale-105 active:scale-95">
+        <!-- Animated gradient background -->
+        <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        
+        <!-- Pulse effect - positioned separately -->
+        <span class="absolute top-1/2 -translate-y-1/2 right-3 flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+        </span>
+        
+        <span class="relative z-10">Disponible</span>
+      </button>
+    </div>
+  </div>
+</nav>
